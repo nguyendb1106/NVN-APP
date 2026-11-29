@@ -193,6 +193,7 @@ function quoteSnapshot(){
  };
 }
 
+function esc(s){return String(s??'').replace(/[&<>\"\']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","\'":"&#39;"}[c]));}
 async function showSavedQuotes(){document.getElementById('savedQuotesPanel').classList.remove('hidden');document.getElementById('quoteForm').classList.add('hidden');document.getElementById('preview').classList.add('hidden');document.getElementById('printActions').classList.add('hidden');await loadSavedQuotes()}
 function hideSavedQuotes(){document.getElementById('savedQuotesPanel').classList.add('hidden');document.getElementById('quoteForm').classList.remove('hidden');document.getElementById('savedQuoteDetail').classList.add('hidden')}
 async function loadSavedQuotes(){
