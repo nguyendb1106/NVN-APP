@@ -270,7 +270,72 @@ function previewDeliveryAcceptance(){
  let ar=`<section class="docpage acceptance-page"><div class="ar-national"><b>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</b><div>Độc lập - Tự do - Hạnh phúc</div><div>-----oOo-----</div></div><h1>BIÊN BẢN BÀN GIAO & NGHIỆM THU</h1><p class="ar-intro">Căn cứ vào đơn đặt hàng số __________________ ngày __________________,<br>Căn cứ vào Hợp đồng số __________________ ngày __________________ giữa Công ty TNHH N.V.N và ${esc(customer)},<br>Hôm nay, ngày ........ tháng ........ năm ........ chúng tôi gồm có:</p><div class="ar-parties"><div><u><b>Bên Bán (Bên A):</b></u></div><div><b>CÔNG TY TRÁCH NHIỆM HỮU HẠN N.V.N</b><br>64/1 Xuân Diệu, Phường Tân Sơn Nhất, TP Hồ Chí Minh</div><div><u><b>Bên Mua (Bên B):</b></u></div><div><b>${esc(customer)}</b><br>${esc(addr)}</div></div><p>Hai bên cùng tiến hành bàn giao và nghiệm thu mặt hàng sau:</p><table class="ar-table"><thead><tr><th>Stt</th><th>Tên Hàng</th><th>Đơn vị</th><th>Số lượng</th><th>Ghi chú</th></tr></thead><tbody>${arRows}</tbody></table><div class="ar-details"><div><b>Chất lượng:</b><span> ${esc(snap.acceptance_quality||'Hàng mới theo tiêu chuẩn NSX. Sẵn sàng đưa vào hoạt động.')}</span></div><div><b>Ngày nghiệm thu:</b><span> ______________________________</span></div><div><b>Nơi nghiệm thu:</b><span> ${esc(place)}</span></div></div><p>Bên Bán đã tiến hành lắp ráp hoàn chỉnh, kiểm tra và xe hoạt động tốt theo tiêu chuẩn của nhà sản xuất.<br>Bên Bán đã hướng dẫn cho Bên Mua (người sử dụng) các thao tác vận hành, bảo dưỡng định kỳ trong quá trình hoạt động.</p><p>Công việc trên được thực hiện với sự hiện diện của Bên Bán và Bên Mua. Hai bên cùng xác nhận các chi tiết của máy như trên đã được kiểm tra, lắp đặt và vận hành theo đúng yêu cầu kỹ thuật của nhà sản xuất.</p><p>Hai bên xác nhận hàng đã giao và đã nhận đúng, đủ số lượng hàng trên.<br>Biên bản này được lập thành 02 bản, bên A giữ 01 bản bên B giữ 1 bản có giá trị ngang nhau.</p><div class="ar-sign"><b>ĐẠI DIỆN BÊN A</b><b>ĐẠI DIỆN BÊN B</b></div></section>`;
  document.getElementById('docPreview').innerHTML=dn+ar+`<button class="dark noprint" onclick="printDocs()">IN / LƯU PDF (2 TRANG)</button>`;
 }
-function printDocs(){let content=document.getElementById('docPreview').innerHTML,w=window.open('','_blank');if(!w){alert('Trình duyệt chặn cửa sổ in');return}w.document.write(`<html><head><title>Delivery Note & Acceptance</title><style>@page{size:A4 portrait;margin:12mm 14mm}*{box-sizing:border-box}body{font-family:Arial,sans-serif;font-size:10.5pt;color:#000;margin:0}.noprint{display:none!important}.docpage{width:182mm;min-height:273mm;page-break-after:always;break-after:page;position:relative}.docpage:last-of-type{page-break-after:auto;break-after:auto}.delivery-page{padding-top:13mm}.dn-header{display:flex;justify-content:space-between;align-items:flex-start;margin:0 4mm 12mm}.dn-company{color:#000;font-size:15pt;line-height:1.25;max-width:105mm}.dn-company small{display:block;color:#000;font-size:10pt;margin-top:4px}.dn-title{text-align:right;font-size:23pt;line-height:1.1;white-space:nowrap}.dn-title small{display:block;color:#000;font-size:15pt;margin-top:3px}.dn-date{text-align:right;margin:0 4mm 17mm;font-weight:bold}.dn-customer{margin:0 4mm 8mm;font-weight:bold}.dn-table,.ar-table{width:100%;border-collapse:collapse;table-layout:fixed}.dn-table th,.dn-table td,.ar-table th,.ar-table td{border:1px solid #222;padding:4px 5px}.dn-table th{font-size:10pt;text-align:center;line-height:1.15}.dn-table th:nth-child(1){width:8%}.dn-table th:nth-child(2){width:56%}.dn-table th:nth-child(3){width:8%}.dn-table th:nth-child(4){width:11%}.dn-table th:nth-child(5){width:17%}.dn-table td{font-size:10.5pt}.dn-table td:first-child,.dn-table td:nth-child(3),.dn-table td:nth-child(4),.dn-table td:nth-child(5){text-align:center}.dn-table .vehicle-row td{height:13mm;font-weight:bold}.dn-table .blank-row td{height:9mm;padding:0}.dn-table .po-row td{height:12mm}.dn-sign{display:flex;justify-content:space-between;margin:7mm 4mm 0;text-align:center}.dn-sign>div{width:46%}.dn-sign p{margin-top:18mm;text-align:left;font-size:10.5pt}.acceptance-page{padding-top:9mm}.ar-national{text-align:center;color:#000;margin:0 0 6mm;line-height:1.25}.ar-national div{color:#111}.acceptance-page h1{text-align:center;color:#000;font-size:20pt;line-height:1.15;margin:0 0 7mm}.ar-intro{margin:0 0 5mm}.ar-parties{display:grid;grid-template-columns:28% 72%;row-gap:2.5mm;margin-bottom:5mm;line-height:1.2}.ar-table th{text-align:center;font-size:10pt}.ar-table th:nth-child(1){width:7%}.ar-table th:nth-child(2){width:55%}.ar-table th:nth-child(3){width:11%}.ar-table th:nth-child(4){width:12%}.ar-table th:nth-child(5){width:15%}.ar-table td{font-size:10.5pt;line-height:1.25}.ar-table td:first-child,.ar-table td:nth-child(3),.ar-table td:nth-child(4){text-align:center}.ar-table tbody tr td{padding-top:2.5mm;padding-bottom:2.5mm}.ar-details{margin:4mm 0;line-height:1.2}.ar-details div{display:flex;margin:1mm 0}.ar-details b{width:27%;flex-shrink:0}.ar-sign{display:flex;justify-content:space-between;margin:8mm 4mm 0}.ar-sign b{width:45%;text-align:center}p{line-height:1.25;margin:3mm 0}body,body *{color:#000!important}</style></head><body>${content}</body></html>`);w.document.close();w.focus();w.print();}
+function printDocs(){
+ let content=document.getElementById('docPreview').innerHTML,w=window.open('','_blank');
+ if(!w){alert('Trình duyệt chặn cửa sổ in');return}
+ w.document.write(`<html><head><title>Delivery Note & Acceptance</title><style>
+ @page{size:A4 portrait;margin:12mm 14mm}
+ *{box-sizing:border-box}
+ body{font-family:Arial,sans-serif;font-size:10.5pt;color:#000;margin:0}
+ .noprint{display:none!important}
+ .docpage{width:182mm;height:273mm;min-height:273mm;max-height:273mm;overflow:hidden;page-break-after:always;break-after:page;position:relative}
+ .docpage:last-of-type{page-break-after:auto;break-after:auto}
+ .doc-content{transform-origin:top left;width:100%;}
+ .delivery-page{padding-top:13mm}
+ .dn-header{display:flex;justify-content:space-between;align-items:flex-start;margin:0 4mm 12mm}
+ .dn-company{color:#000;font-size:15pt;line-height:1.25;max-width:105mm}
+ .dn-company small{display:block;color:#000;font-size:10pt;margin-top:4px}
+ .dn-title{text-align:right;font-size:23pt;line-height:1.1;white-space:nowrap}
+ .dn-title small{display:block;color:#000;font-size:15pt;margin-top:3px}
+ .dn-date{text-align:right;margin:0 4mm 17mm;font-weight:bold}
+ .dn-customer{margin:0 4mm 8mm;font-weight:bold}
+ .dn-table,.ar-table{width:100%;border-collapse:collapse;table-layout:fixed}
+ .dn-table th,.dn-table td,.ar-table th,.ar-table td{border:1px solid #222;padding:4px 5px}
+ .dn-table th{font-size:10pt;text-align:center;line-height:1.15}
+ .dn-table th:nth-child(1){width:8%}.dn-table th:nth-child(2){width:56%}.dn-table th:nth-child(3){width:8%}.dn-table th:nth-child(4){width:11%}.dn-table th:nth-child(5){width:17%}
+ .dn-table td{font-size:10.5pt}
+ .dn-table td:first-child,.dn-table td:nth-child(3),.dn-table td:nth-child(4),.dn-table td:nth-child(5){text-align:center}
+ .dn-table .vehicle-row td{height:13mm;font-weight:bold}.dn-table .blank-row td{height:9mm;padding:0}.dn-table .po-row td{height:12mm}
+ .dn-sign{display:flex;justify-content:space-between;margin:7mm 4mm 0;text-align:center}.dn-sign>div{width:46%}.dn-sign p{margin-top:18mm;text-align:left;font-size:10.5pt}
+ .acceptance-page{padding-top:9mm}.ar-national{text-align:center;color:#000;margin:0 0 6mm;line-height:1.25}.ar-national div{color:#111}
+ .acceptance-page h1{text-align:center;color:#000;font-size:20pt;line-height:1.15;margin:0 0 7mm}
+ .ar-intro{margin:0 0 5mm}.ar-parties{display:grid;grid-template-columns:28% 72%;row-gap:2.5mm;margin-bottom:5mm;line-height:1.2}
+ .ar-table th{text-align:center;font-size:10pt}.ar-table th:nth-child(1){width:7%}.ar-table th:nth-child(2){width:55%}.ar-table th:nth-child(3){width:11%}.ar-table th:nth-child(4){width:12%}.ar-table th:nth-child(5){width:15%}
+ .ar-table td{font-size:10.5pt;line-height:1.25}.ar-table td:first-child,.ar-table td:nth-child(3),.ar-table td:nth-child(4){text-align:center}
+ .ar-table tbody tr td{padding-top:2.5mm;padding-bottom:2.5mm}
+ .ar-details{margin:4mm 0;line-height:1.2}.ar-details div{display:flex;margin:1mm 0}.ar-details b{width:27%;flex-shrink:0}
+ .ar-sign{display:flex;justify-content:space-between;margin:8mm 4mm 0}.ar-sign b{width:45%;text-align:center}
+ p{line-height:1.25;margin:3mm 0}body,body *{color:#000!important}
+ </style></head><body>${content}</body></html>`);
+ w.document.close();
+ w.onload=()=>{
+   const pages=[...w.document.querySelectorAll('.docpage')];
+   pages.forEach(page=>{
+     const inner=w.document.createElement('div');inner.className='doc-content';
+     while(page.firstChild)inner.appendChild(page.firstChild);
+     page.appendChild(inner);
+   });
+   const fitPages=()=>{
+     pages.forEach(page=>{
+       const inner=page.querySelector('.doc-content');
+       let scale=1;
+       for(let i=0;i<4;i++){
+         inner.style.transform='scale(1)';
+         inner.style.width=(100/scale)+'%';
+         const available=page.clientHeight;
+         const needed=inner.scrollHeight;
+         const next=Math.min(1,scale*(available-8)/Math.max(needed,1));
+         if(Math.abs(next-scale)<0.002){scale=next;break;}
+         scale=next;
+       }
+       inner.style.width=(100/scale)+'%';
+       inner.style.transform='scale('+scale+')';
+     });
+     w.focus();w.print();
+   };
+   requestAnimationFrame(()=>requestAnimationFrame(fitPages));
+ };
+}
 async function viewSavedQuote(id){let box=document.getElementById('savedQuoteDetail');box.classList.remove('hidden');box.innerHTML='ĐANG TẢI BÁO GIÁ...';try{let rows=await api('/saved_quotations?id=eq.'+encodeURIComponent(id)+'&select=snapshot');if(!rows.length)throw Error('Không tìm thấy bản lưu');let snap=rows[0].snapshot||{};window.savedQuoteSnapshotCurrent=snap;let html=snap.preview_html||renderLegacyQuoteSnapshot(snap);box.innerHTML='<button class="clear" onclick="document.getElementById(\'savedQuoteDetail\').classList.add(\'hidden\')">← ĐÓNG CHI TIẾT</button><div class="preview">'+html+'</div>'+buildDeliveryAcceptanceUI(snap);box.scrollIntoView({behavior:'smooth'})}catch(e){box.textContent='LỖI: '+e.message}}
 
 async function saveQuotationSnapshot(){
