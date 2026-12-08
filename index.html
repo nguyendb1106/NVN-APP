@@ -276,12 +276,14 @@ function printDocs(){
  w.document.write(`<html><head><title>Delivery Note & Acceptance</title><style>
  @page{size:A4 portrait;margin:0}
  *{box-sizing:border-box}
- body{font-family:Arial,sans-serif;font-size:10.5pt;color:#000;margin:0}
+ html,body{width:210mm;margin:0;padding:0}
+ body{font-family:Arial,sans-serif;font-size:10.5pt;color:#000}
  .noprint{display:none!important}
- .docpage{width:210mm;height:297mm;min-height:297mm;max-height:297mm;padding:12mm 14mm;overflow:hidden;page-break-after:always;break-after:page;position:relative}
+ /* Each form occupies one A4 page; 10 mm inner padding is printer-safe. */
+ .docpage{width:210mm;height:297mm;min-height:297mm;max-height:297mm;padding:10mm;overflow:hidden;page-break-after:always;break-after:page;position:relative}
  .docpage:last-of-type{page-break-after:auto;break-after:auto}
  .doc-content{width:100%;}
- .delivery-page{padding-top:13mm}
+ .delivery-page{padding:13mm 14mm 10mm}
  .dn-header{display:flex;justify-content:space-between;align-items:flex-start;margin:0 4mm 12mm}
  .dn-company{color:#000;font-size:15pt;line-height:1.25;max-width:105mm}
  .dn-company small{display:block;color:#000;font-size:10pt;margin-top:4px}
@@ -297,15 +299,18 @@ function printDocs(){
  .dn-table td:first-child,.dn-table td:nth-child(3),.dn-table td:nth-child(4),.dn-table td:nth-child(5){text-align:center}
  .dn-table .vehicle-row td{height:13mm;font-weight:bold}.dn-table .blank-row td{height:9mm;padding:0}.dn-table .po-row td{height:12mm}
  .dn-sign{display:flex;justify-content:space-between;margin:7mm 4mm 0;text-align:center}.dn-sign>div{width:46%}.dn-sign p{margin-top:18mm;text-align:left;font-size:10.5pt}
- .acceptance-page{padding-top:9mm}.acceptance-page .doc-content{min-height:100%;display:flex;flex-direction:column}.acceptance-page .ar-sign{margin-top:auto;padding-top:12mm;padding-bottom:8mm}.ar-national{text-align:center;color:#000;margin:0 0 6mm;line-height:1.25}.ar-national div{color:#111}
- .acceptance-page h1{text-align:center;color:#000;font-size:20pt;line-height:1.15;margin:0 0 7mm}
- .ar-intro{margin:0 0 5mm}.ar-parties{display:grid;grid-template-columns:28% 72%;row-gap:2.5mm;margin-bottom:5mm;line-height:1.2}
- .ar-table th{text-align:center;font-size:10pt}.ar-table th:nth-child(1){width:7%}.ar-table th:nth-child(2){width:55%}.ar-table th:nth-child(3){width:11%}.ar-table th:nth-child(4){width:12%}.ar-table th:nth-child(5){width:15%}
- .ar-table td{font-size:10.5pt;line-height:1.25}.ar-table td:first-child,.ar-table td:nth-child(3),.ar-table td:nth-child(4){text-align:center}
- .ar-table tbody tr td{padding-top:1.8mm;padding-bottom:1.8mm}
- .ar-details{margin:4mm 0;line-height:1.2}.ar-details div{display:flex;margin:1mm 0}.ar-details b{width:27%;flex-shrink:0}
- .ar-sign{display:flex;justify-content:space-between;margin:8mm 4mm 0}.ar-sign b{width:45%;text-align:center}
- p{line-height:1.25;margin:3mm 0}body,body *{color:#000!important}
+ .acceptance-page{padding:5mm 6mm 4mm;display:flex;flex-direction:column}
+ .ar-national{text-align:center;color:#000;margin:0 0 3.5mm;line-height:1.2}.ar-national div{color:#111}
+ .acceptance-page h1{text-align:center;color:#000;font-size:18pt;line-height:1.12;margin:0 0 4mm}
+ .ar-intro{margin:0 0 3mm}.ar-parties{display:grid;grid-template-columns:28% 72%;row-gap:1.5mm;margin-bottom:3mm;line-height:1.18}
+ .ar-table th{text-align:center;font-size:10.5pt}.ar-table th:nth-child(1){width:7%}.ar-table th:nth-child(2){width:55%}.ar-table th:nth-child(3){width:11%}.ar-table th:nth-child(4){width:12%}.ar-table th:nth-child(5){width:15%}
+ .ar-table td{font-size:10.5pt;line-height:1.18}.ar-table td:first-child,.ar-table td:nth-child(3),.ar-table td:nth-child(4){text-align:center}
+ .ar-table tbody tr td{padding:1.5mm 1.8mm}
+ .ar-details{margin:2.5mm 0;line-height:1.18}.ar-details div{display:flex;margin:.7mm 0}.ar-details b{width:27%;flex-shrink:0}
+ .acceptance-page>p{line-height:1.18;margin:1.8mm 0}
+ .ar-sign{display:flex;justify-content:space-between;margin:auto 4mm 0;padding:13mm 4mm 3mm;min-height:43mm;flex-shrink:0;break-inside:avoid}
+ .ar-sign b{width:45%;text-align:center}
+ body,body *{color:#000!important}
  </style></head><body>${content}</body></html>`);
  w.document.close();
  w.onload=()=>{w.focus();w.print();};
