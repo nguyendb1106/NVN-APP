@@ -207,7 +207,7 @@ function fitQuotationA4(){
  const tbody=preview.querySelector(".qpdf-items tbody"); if(!tbody)return;
  // Reset previous fit state and blank rows before measuring.
  shell.classList.remove("qpdf-fit1","qpdf-fit2","qpdf-fit3"); tbody.querySelectorAll(".qpdf-blank").forEach(r=>r.remove());
- const target=1045; // usable A4 height at 96dpi, with 10mm print margins
+ const target=1080; // fill more of the printable A4 height while keeping a safe margin
  const addBlank=()=>{let r=document.createElement("tr");r.className="qpdf-blank";r.innerHTML="<td></td><td></td><td></td><td></td><td></td><td></td><td></td>";tbody.insertBefore(r,tbody.querySelector(".qpdf-warranty"));};
  // Compress in stages only if the populated quotation is too tall.
  for(let level=0;level<4;level++){
@@ -215,7 +215,7 @@ function fitQuotationA4(){
    if(shell.getBoundingClientRect().height<=target)break;
  }
  // For shorter quotations, add blank rows dynamically until the page is nearly full.
- let n=0; while(shell.getBoundingClientRect().height<target-18 && n<30){addBlank();n++;}
+ let n=0; while(shell.getBoundingClientRect().height<target-18 && n<60){addBlank();n++;}
  // If even a filled page exceeds the target, use the strongest compact setting.
  if(shell.getBoundingClientRect().height>target && !shell.classList.contains("qpdf-fit3"))shell.classList.add("qpdf-fit3");
 }
@@ -299,16 +299,17 @@ function printDocs(){
  .dn-table td:first-child,.dn-table td:nth-child(3),.dn-table td:nth-child(4),.dn-table td:nth-child(5){text-align:center}
  .dn-table .vehicle-row td{height:13mm;font-weight:bold}.dn-table .blank-row td{height:9mm;padding:0}.dn-table .po-row td{height:12mm}
  .dn-sign{display:flex;justify-content:space-between;margin:7mm 4mm 0;text-align:center}.dn-sign>div{width:46%}.dn-sign p{margin-top:18mm;text-align:left;font-size:10.5pt}
- .acceptance-page{padding:5mm 6mm 4mm;display:flex;flex-direction:column}
- .ar-national{text-align:center;color:#000;margin:0 0 3.5mm;line-height:1.2}.ar-national div{color:#111}
- .acceptance-page h1{text-align:center;color:#000;font-size:18pt;line-height:1.12;margin:0 0 4mm}
- .ar-intro{margin:0 0 3mm}.ar-parties{display:grid;grid-template-columns:28% 72%;row-gap:1.5mm;margin-bottom:3mm;line-height:1.18}
- .ar-table th{text-align:center;font-size:10.5pt}.ar-table th:nth-child(1){width:7%}.ar-table th:nth-child(2){width:55%}.ar-table th:nth-child(3){width:11%}.ar-table th:nth-child(4){width:12%}.ar-table th:nth-child(5){width:15%}
- .ar-table td{font-size:10.5pt;line-height:1.18}.ar-table td:first-child,.ar-table td:nth-child(3),.ar-table td:nth-child(4){text-align:center}
- .ar-table tbody tr td{padding:1.5mm 1.8mm}
- .ar-details{margin:2.5mm 0;line-height:1.18}.ar-details div{display:flex;margin:.7mm 0}.ar-details b{width:27%;flex-shrink:0}
- .acceptance-page>p{line-height:1.18;margin:1.8mm 0}
- .ar-sign{display:flex;justify-content:space-between;margin:auto 4mm 0;padding:13mm 4mm 3mm;min-height:43mm;flex-shrink:0;break-inside:avoid}
+ /* BBNT: safe printable margins, slightly smaller type, full content and signature area retained */
+ .acceptance-page{padding:11mm 14mm 10mm;display:flex;flex-direction:column;font-size:9.5pt;line-height:1.22}
+ .ar-national{text-align:center;color:#000;margin:0 0 3mm;line-height:1.2}.ar-national div{color:#111}
+ .acceptance-page h1{text-align:center;color:#000;font-size:16pt;line-height:1.12;margin:0 0 3.5mm}
+ .ar-intro{margin:0 0 2.5mm}.ar-parties{display:grid;grid-template-columns:28% 72%;row-gap:1.2mm;margin-bottom:2.5mm;line-height:1.18}
+ .ar-table th{text-align:center;font-size:9.5pt}.ar-table th:nth-child(1){width:7%}.ar-table th:nth-child(2){width:55%}.ar-table th:nth-child(3){width:11%}.ar-table th:nth-child(4){width:12%}.ar-table th:nth-child(5){width:15%}
+ .ar-table td{font-size:9.3pt;line-height:1.16}.ar-table td:first-child,.ar-table td:nth-child(3),.ar-table td:nth-child(4){text-align:center}
+ .ar-table tbody tr td{padding:1.15mm 1.4mm}
+ .ar-details{margin:2mm 0;line-height:1.16}.ar-details div{display:flex;margin:.6mm 0}.ar-details b{width:27%;flex-shrink:0}
+ .acceptance-page>p{line-height:1.18;margin:1.5mm 0}
+ .ar-sign{display:flex;justify-content:space-between;margin:auto 2mm 0;padding:9mm 4mm 2mm;min-height:38mm;flex-shrink:0;break-inside:avoid}
  .ar-sign b{width:45%;text-align:center}
  body,body *{color:#000!important}
  </style></head><body>${content}</body></html>`);
@@ -451,4 +452,17 @@ async function loadPartsHistory(){let box=document.getElementById('partsHistory'
 .preview .qpdf-accept b{margin-top:0!important;margin-bottom:2px!important;}
 .preview .qpdf-signline{position:absolute!important;bottom:0!important;left:8px!important;right:8px!important;}
 @media print{.preview .qpdf-accept{justify-content:flex-start!important;padding-top:0!important;}.preview .qpdf-signline{bottom:0!important;}}
+</style>
+<style>
+/* Quotation: distribute unused vertical space through blank item rows, not as a large empty bottom area */
+.preview .qpdf-blank td{height:24px!important;padding:3px!important}
+@media print{
+  @page{size:A4 portrait;margin:12mm}
+  #preview{width:186mm!important;max-width:186mm!important;margin:0 auto!important;padding:0!important}
+  .preview .qpdf-shell{width:186mm!important;max-width:186mm!important;min-height:273mm!important;margin:0 auto!important;padding:3mm!important;box-sizing:border-box!important}
+  .preview .qpdf-blank td{height:24px!important;padding:3px!important}
+  .preview .qpdf-shell.qpdf-fit1 .qpdf-blank td{height:16px!important}
+  .preview .qpdf-shell.qpdf-fit2 .qpdf-blank td{height:9px!important}
+  .preview .qpdf-shell.qpdf-fit3 .qpdf-blank td{height:4px!important;padding:0!important}
+}
 </style>
