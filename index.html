@@ -316,7 +316,20 @@ function printDocs(){
  w.document.close();
  w.onload=()=>{w.focus();w.print();};
 }
-async function viewSavedQuote(id){let box=document.getElementById('savedQuoteDetail');box.classList.remove('hidden');box.innerHTML='ĐANG TẢI BÁO GIÁ...';try{let rows=await api('/saved_quotations?id=eq.'+encodeURIComponent(id)+'&select=snapshot');if(!rows.length)throw Error('Không tìm thấy bản lưu');let snap=rows[0].snapshot||{};window.savedQuoteSnapshotCurrent=snap;let html=snap.preview_html||renderLegacyQuoteSnapshot(snap);box.innerHTML='<button class="clear" onclick="document.getElementById(\'savedQuoteDetail\').classList.add(\'hidden\')">← ĐÓNG CHI TIẾT</button><div class="preview">'+html+'</div>'+buildDeliveryAcceptanceUI(snap);box.scrollIntoView({behavior:'smooth'})}catch(e){box.textContent='LỖI: '+e.message}}
+async function viewSavedQuote(id){let box=document.getElementById('savedQuoteDetail');box.classList.remove('hidden');box.innerHTML='ĐANG TẢI BÁO GIÁ...';try{let rows=await api('/saved_quotations?id=eq.'+encodeURIComponent(id)+'&select=snapshot');if(!rows.length)throw Error('Không tìm thấy bản lưu');let snap=rows[0].snapshot||{};window.savedQuoteSnapshotCurrent=snap;let html=snap.preview_html||renderLegacyQuoteSnapshot(snap);box.innerHTML='<div class="row noprint"><button class="clear" onclick="document.getElementById(\'savedQuoteDetail\').classList.add(\'hidden\')">← ĐÓNG CHI TIẾT</button><button class="dark" onclick="printSavedQuotation()">IN BÁO GIÁ ĐÃ LƯU / SAVE PDF</button></div><div id="savedQuotePrintPreview" class="preview">'+html+'</div>'+buildDeliveryAcceptanceUI(snap);box.scrollIntoView({behavior:'smooth'})}catch(e){box.textContent='LỖI: '+e.message}}
+function printSavedQuotation(){
+ const snap=window.savedQuoteSnapshotCurrent;
+ if(!snap){alert('Chưa mở báo giá đã lưu.');return}
+ const html=snap.preview_html||renderLegacyQuoteSnapshot(snap);
+ const w=window.open('','_blank');
+ if(!w){alert('Trình duyệt đang chặn cửa sổ in. Hãy cho phép cửa sổ bật lên cho NVN APP.');return}
+ const styles=[...document.querySelectorAll('style')].map(el=>el.innerHTML).join('\n');
+ w.document.open();
+ w.document.write('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quotation - '+savedQuoteEsc(snap.ref||'NVN')+'</title><style>'+styles+'\n@page{size:A4 portrait;margin:10mm}html,body{width:auto!important;min-height:0!important;margin:0!important;padding:0!important;background:#fff!important}body,body *{visibility:visible!important}.preview{display:block!important;width:190mm!important;max-width:190mm!important;margin:0 auto!important;padding:0!important;background:#fff!important}.preview .qpdf-shell{width:190mm!important;max-width:190mm!important;margin:0 auto!important;box-sizing:border-box!important}.noprint{display:none!important}@media print{html,body{width:auto!important;margin:0!important;padding:0!important}.preview{width:190mm!important;max-width:190mm!important;margin:0 auto!important;padding:0!important}.preview .qpdf-shell{break-inside:avoid!important;page-break-inside:avoid!important}}</style></head><body><div class="preview">'+html+'</div></body></html>');
+ w.document.close();
+ const doPrint=()=>{w.focus();w.print()};
+ if(w.document.readyState==='complete')setTimeout(doPrint,250);else w.onload=()=>setTimeout(doPrint,250);
+}
 
 async function saveQuotationSnapshot(){
  if(!adminSession){alert("Vui lòng đăng nhập Admin.");return}
